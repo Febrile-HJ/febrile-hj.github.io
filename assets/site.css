@@ -1,0 +1,114 @@
+/* 블레스알파랩: 조용한 판. 색 5개, 글꼴 1개, 선 1px, 그림자 없음. */
+:root{--paper:#F7F3EC;--ink:#1C1917;--ink2:#57493F;--brown:#6B4430;--accent:#E0A040;--ok:#2E9E6B;--line:#E5DED2;--card:#FFFDF9;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:17px;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:var(--brown);text-underline-offset:3px}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px 12px;z-index:9}
+
+.hd{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:5}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.brand span{font:500 12px var(--mono);color:var(--ink2);letter-spacing:.02em}
+.hd ul{display:flex;list-style:none;flex-wrap:wrap}
+.hd li a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500}
+.hd li a:hover,.hd li a[aria-current]{color:var(--brown)}
+.hd li a[aria-current]{box-shadow:inset 0 -2px var(--brown)}
+
+main{padding-top:28px;padding-bottom:72px}
+h1{font-size:clamp(30px,5.4vw,44px);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin:8px 0 16px;text-wrap:balance}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;letter-spacing:-.01em;font-weight:700;margin-bottom:14px;text-wrap:balance}
+h3{font-size:18px;line-height:1.4;font-weight:700;margin-bottom:6px}
+section{margin-top:56px}
+p{margin-bottom:12px;max-width:68ch}
+.lead{font-size:19px;color:var(--ink2)}
+.eyebrow,.k{font:500 13px var(--mono);color:var(--brown);letter-spacing:.02em;margin-bottom:6px}
+.note{font-size:14px;color:var(--ink2)}
+main ul,main ol{margin:0 0 12px 1.2em;max-width:68ch}
+main li{margin-bottom:6px}
+.facts,.plain,.cards,.proof{list-style:none;margin-left:0;max-width:none}
+.facts{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:20px 0;color:var(--ink2);font-size:16px}
+.crumbs ol{list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 8px;font-size:14px;color:var(--ink2);max-width:none}
+.crumbs li{margin:0}.crumbs li+li::before{content:"/";margin-right:6px;color:var(--line)}
+.crumbs a{display:inline-block;padding:10px 0;color:var(--ink2)}
+
+.hero{display:grid;grid-template-columns:1fr 200px;gap:32px;align-items:center;margin-top:20px}
+.hero img,picture img{height:auto;width:100%;max-width:200px;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;max-width:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:1px solid var(--brown);border-radius:8px;color:var(--brown);text-decoration:none;font-weight:600;font-size:16px;background:transparent}
+.btn.dk{background:var(--brown);color:#fff}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.lnk:hover{text-decoration:underline}
+
+/* 카드 묶음: 6칸 격자. 한 줄에 3장. 마지막 줄이 2장이면 반씩, 1장이면 한 줄 전체를 쓴다. 빈 자리가 남지 않는다. */
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:16px}
+.cards>li{grid-column:span 2}
+.cards>li:nth-child(3n+1):nth-last-child(2),.cards>li:nth-child(3n+2):last-child{grid-column:span 3}
+.cards>li:nth-child(3n+1):last-child{grid-column:span 6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 20px 12px;margin:0;display:flex;flex-direction:column}
+.card p{font-size:16px;color:var(--ink2)}
+.card .lnk{margin-top:auto}
+.card h2{font-size:20px}.card h2 a{color:var(--ink);text-decoration:none}.card h2 a:hover{color:var(--brown)}
+
+.proof{border-top:1px solid var(--line);margin-bottom:10px}
+.proof li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.proof .k{margin:0}.proof .w{font-weight:600}.proof .n{color:var(--ink2);font-size:15px;text-align:right}
+.points{display:grid;gap:0;margin:18px 0;border-top:1px solid var(--line)}
+.points div,.biz div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+dt{font:500 13px var(--mono);color:var(--brown);padding-top:3px}
+.biz{margin:12px 0;border-top:1px solid var(--line);font-size:16px}
+
+.steps,.check{counter-reset:n;list-style:none;margin-left:0;max-width:none;border-top:1px solid var(--line)}
+.steps li,.check li{counter-increment:n;position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--line);margin:0}
+.steps li::before,.check li::before{content:counter(n);position:absolute;left:0;top:10px;width:26px;height:26px;border:1px solid var(--brown);border-radius:50%;font:600 13px/24px var(--mono);text-align:center;color:var(--brown)}
+.check li::before{border-radius:6px}
+
+.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+caption{text-align:left;padding:12px 14px 0;font:500 13px var(--mono);color:var(--brown)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:500 13px var(--mono);color:var(--ink2)}
+tbody tr:last-child>*{border-bottom:0}
+tr>*+*{border-left:1px solid var(--line)}
+tbody th{font-weight:600;white-space:nowrap}
+thead th,td.s{white-space:nowrap}
+/* 줄 끝에 낱말 하나만 떨어지지 않게 한다. 짧은 글은 줄 길이를 고르게, 긴 글은 끝줄만 손본다. */
+p,li,dd,caption{text-wrap:balance}
+td{text-wrap:pretty}
+
+.live{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:16px 18px 10px;margin:18px 0}
+.live-h{font:500 13px var(--mono);color:var(--ink2);display:flex;align-items:center;gap:8px;max-width:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.live ol{list-style:none;margin:8px 0;font:14px var(--mono);max-width:none}
+.live li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line);margin:0}
+.contact{border:1px solid var(--brown);border-radius:10px;padding:20px;margin-top:28px}
+.contact .btns{margin-top:6px}
+.qa{margin-top:32px}.qa h2{font-size:20px}
+
+.ft{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--ink2)}
+.ft p{margin-bottom:4px;max-width:none}
+.ft ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0}
+.ft a{color:var(--ink2);display:inline-block;padding:10px 0}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{grid-template-columns:1fr}.hero picture{order:-1}.hero img{max-width:120px}
+  .hd .wrap{padding-top:4px}.hd nav{width:100%;overflow-x:auto;margin:0 -10px}.hd ul{flex-wrap:nowrap;white-space:nowrap}
+  .cards>li,.cards>li:nth-child(n){grid-column:span 6}
+  /* 휴대폰: 표를 옆으로 밀지 않는다. 줄마다 쌓고 칸 앞에 머리글을 붙인다. */
+  table{min-width:0}colgroup{display:none}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{display:block;padding:10px 14px;border-bottom:1px solid var(--line)}tbody tr:last-child{border-bottom:0}
+  tbody th,tbody td{display:grid;grid-template-columns:6em 1fr;gap:10px;padding:4px 0;border:0;white-space:normal}
+  tbody th{display:block;font-size:16.5px}
+  td::before{content:attr(data-h);font:500 13px/1.9 var(--mono);color:var(--brown)}
+  .proof li{grid-template-columns:44px 1fr}.proof .n{grid-column:2;text-align:left}
+  .points div,.biz div{grid-template-columns:1fr;gap:2px}
+  .btn{flex:1 1 auto}
+  section{margin-top:44px}
+}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
