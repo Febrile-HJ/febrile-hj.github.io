@@ -34,7 +34,8 @@ main li{margin-bottom:6px}
 .crumbs li{margin:0}.crumbs li+li::before{content:"/";margin-right:6px;color:var(--line)}
 .crumbs a{display:inline-block;padding:10px 0;color:var(--ink2)}
 
-.hero{display:grid;grid-template-columns:1fr 200px;gap:32px;align-items:center;margin-top:20px}
+.top{margin-top:20px}
+.hero{display:grid;grid-template-columns:1fr 200px;gap:32px;align-items:center}
 .hero img,picture img{height:auto;width:100%;max-width:200px;display:block}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;max-width:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:1px solid var(--brown);border-radius:8px;color:var(--brown);text-decoration:none;font-weight:600;font-size:16px;background:transparent}
@@ -48,6 +49,13 @@ main li{margin-bottom:6px}
 .cards>li{grid-column:span 2}
 .cards>li:nth-child(3n+1):nth-last-child(2),.cards>li:nth-child(3n+2):last-child{grid-column:span 3}
 .cards>li:nth-child(3n+1):last-child{grid-column:span 6}
+.cards.two>li:nth-child(n){grid-column:span 3}
+.stats{list-style:none;margin:28px 0 8px;max-width:none;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.stats li{margin:0;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.stats li+li{border-left:1px solid var(--line)}
+.stats b{font:700 19px/1.3 var(--mono);color:var(--brown);white-space:nowrap}
+.stats span{font-size:14px;color:var(--ink2);line-height:1.5}
+.qa h3{font-size:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 20px 12px;margin:0;display:flex;flex-direction:column}
 .card p{font-size:16px;color:var(--ink2)}
 .card .lnk{margin-top:auto}
@@ -99,6 +107,7 @@ td{text-wrap:pretty}
   .hero{grid-template-columns:1fr}.hero picture{order:-1}.hero img{max-width:120px}
   .hd .wrap{padding-top:4px}.hd nav{width:100%;overflow-x:auto;margin:0 -10px}.hd ul{flex-wrap:nowrap;white-space:nowrap}
   .cards>li:nth-child(n):nth-child(n):nth-child(n){grid-column:span 6}
+  .stats{grid-template-columns:1fr 1fr}.stats li:nth-child(3){border-left:0}.stats li:nth-child(n+3){border-top:1px solid var(--line)}.stats b{font-size:18px}
   /* 휴대폰: 표를 옆으로 밀지 않는다. 줄마다 쌓고 칸 앞에 머리글을 붙인다. */
   table{min-width:0}colgroup{display:none}
   thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
