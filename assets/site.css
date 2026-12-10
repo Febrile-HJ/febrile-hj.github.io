@@ -98,7 +98,7 @@ td{text-wrap:pretty}
   body{font-size:16px}
   .hero{grid-template-columns:1fr}.hero picture{order:-1}.hero img{max-width:120px}
   .hd .wrap{padding-top:4px}.hd nav{width:100%;overflow-x:auto;margin:0 -10px}.hd ul{flex-wrap:nowrap;white-space:nowrap}
-  .cards>li,.cards>li:nth-child(n){grid-column:span 6}
+  .cards>li:nth-child(n):nth-child(n):nth-child(n){grid-column:span 6}
   /* 휴대폰: 표를 옆으로 밀지 않는다. 줄마다 쌓고 칸 앞에 머리글을 붙인다. */
   table{min-width:0}colgroup{display:none}
   thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
